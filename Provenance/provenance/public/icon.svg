@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Provenance">
+  <rect width="512" height="512" rx="112" fill="#1b5a87"/>
+  <path d="M176 112h112l56 56v232a8 8 0 0 1-8 8H176a8 8 0 0 1-8-8V120a8 8 0 0 1 8-8z" fill="#ffffff"/>
+  <path d="M288 112v48a8 8 0 0 0 8 8h48z" fill="#b9d3e6"/>
+  <path d="M212 274l34 34 66-76" fill="none" stroke="#1b5a87" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

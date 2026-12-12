@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provenance</title>
+<meta name="description" content="Check a claim against primary sources: peer-reviewed journals and US federal rules.">
+<meta name="theme-color" content="#1b5a87">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Provenance">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#search" aria-label="Provenance, home">Provenance</a>
+    <nav aria-label="Pages">
+      <a href="#search" data-nav="search">Search</a>
+      <a href="#method" data-nav="method">Method</a>
+      <a href="#sources" data-nav="sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section id="view-search" data-view="search">
+  <h1>Check a claim against primary sources</h1>
+  <p class="lede">Searches peer-reviewed literature and US federal rules, removes preprints and retracted papers, and shows exactly what it found.</p>
+
+  <form id="form" class="ask" novalidate>
+    <label for="q">Question or claim</label>
+    <textarea id="q" name="q" rows="3" maxlength="500" placeholder="Does vitamin D supplementation reduce the risk of fractures in adults?"></textarea>
+    <div class="codebox" id="codebox" hidden>
+      <label for="code">Access code</label>
+      <input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="200">
+      <label class="check"><input id="remember" type="checkbox"> Remember on this device (not on a shared computer)</label>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="mode">Look in</label>
+        <select id="mode" name="mode">
+          <option value="auto">Decide for me</option>
+          <option value="science">Scientific literature</option>
+          <option value="law">US federal rules</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button type="button" id="cancel" hidden>Cancel</button>
+        <button type="submit" id="go">Search sources</button>
+      </div>
+    </div>
+    <p class="notice">Automated research aid. It can make mistakes and is not medical or legal advice. State law is not covered.</p>
+  </form>
+
+  <div class="examples" aria-label="Example questions">
+    <span class="label">Try</span>
+    <button type="button" class="chip-btn" data-example="Does vitamin D supplementation reduce the risk of fractures in adults?">Vitamin D and fractures</button>
+    <button type="button" class="chip-btn" data-example="Does regular exercise reduce symptoms of depression?">Exercise and depression</button>
+    <button type="button" class="chip-btn" data-example="What do federal regulations require for nutrition labeling on packaged food?">Nutrition labeling rules</button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite" hidden></div>
+  <div id="error" role="alert" hidden></div>
+  <div id="result" hidden></div>
+</section>
+
+<section id="view-method" data-view="method" hidden>
+  <h1>Method</h1>
+  <p class="lede">What the tool does with a question, and what its labels mean.</p>
+
+  <h2>Steps</h2>
+  <ol class="plain">
+    <li>The question is sorted into science, federal rules or both. You can override this.</li>
+    <li>Plain keywords are searched in PubMed and Europe PMC (science), and in the Federal Register and eCFR (rules). Science also runs one search limited to systematic reviews and meta-analyses and one limited to randomized trials.</li>
+    <li>Records found twice are merged. Preprints, editorials, letters, news and correction notices are removed, and each removal is listed with its reason.</li>
+    <li>Every journal record shown is looked up in Crossref, which carries Retraction Watch data, and PubMed's own flags are read. Retracted papers are removed and listed.</li>
+    <li>Records are ordered by study design, then by peer-review status, then by year.</li>
+    <li>If a model is connected, it writes a short summary. Each statement must quote a retrieved record word for word, and every number must appear in that record. Statements that fail are dropped.</li>
+  </ol>
+
+  <h2>What the labels mean</h2>
+  <dl class="defs">
+    <dt>Journal peer review: supported</dt>
+    <dd>PubMed marks the record as indexed for MEDLINE. The National Library of Medicine selects those journals after reviewing their scientific quality, including how explicit their peer review is. It says nothing about how this one article was reviewed.</dd>
+    <dt>Peer review unconfirmed</dt>
+    <dd>No such indicator was found. The article may still be peer reviewed. Check the journal's own site.</dd>
+    <dt>No retraction found</dt>
+    <dd>PubMed and Crossref were both checked and neither shows a retraction or expression of concern. It does not mean the findings are correct.</dd>
+    <dt>Retraction check incomplete</dt>
+    <dd>The Crossref lookup could not be completed, or the record has no DOI.</dd>
+    <dt>Study design</dt>
+    <dd>Taken from the publication-type labels in PubMed. A systematic review or meta-analysis ranks above a randomized trial, then clinical and observational studies, then reviews and case reports. A larger sample does not make a biased design stronger.</dd>
+    <dt>Proposed rule</dt>
+    <dd>An agency proposal. It is not law in force.</dd>
+    <dt>Evidence available / Confidence</dt>
+    <dd>Without a model, the page only describes the evidence that exists and does not judge the claim. With a model, confidence comes from the records behind the checked statements. It is never "High", because only abstracts are read and full-text review is needed for that.</dd>
+  </dl>
+
+  <h2>What it does not do</h2>
+  <ul class="plain">
+    <li>It does not read full texts, only abstracts and record details.</li>
+    <li>It does not search the United States Code, court decisions or state law. Links to GovInfo and Cornell are given.</li>
+    <li>It cannot prove that no contrary study exists. It shows which searches were run.</li>
+    <li>eCFR is a continuously updated compilation and is not the official legal edition.</li>
+  </ul>
+</section>
+
+<section id="view-sources" data-view="sources" hidden>
+  <h1>Sources</h1>
+  <p class="lede">What is searched directly, what is only linked, and what is not connected yet.</p>
+
+  <h2>Searched directly</h2>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Address</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PubMed</th><td>Journal records, publication types, MEDLINE status, retraction flags</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/" rel="noopener noreferrer" target="_blank">pubmed.ncbi.nlm.nih.gov</a></td></tr>
+      <tr><th scope="row">Europe PMC</th><td>Additional journal records. Preprints are excluded</td><td><a href="https://europepmc.org/" rel="noopener noreferrer" target="_blank">europepmc.org</a></td></tr>
+      <tr><th scope="row">Crossref</th><td>Retraction, correction and concern notices, including Retraction Watch data</td><td><a href="https://www.crossref.org/" rel="noopener noreferrer" target="_blank">crossref.org</a></td></tr>
+      <tr><th scope="row">Federal Register</th><td>Final rules, proposed rules, notices, presidential documents</td><td><a href="https://www.federalregister.gov/" rel="noopener noreferrer" target="_blank">federalregister.gov</a></td></tr>
+      <tr><th scope="row">eCFR</th><td>Current Code of Federal Regulations text (unofficial compilation)</td><td><a href="https://www.ecfr.gov/" rel="noopener noreferrer" target="_blank">ecfr.gov</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Linked only</h2>
+  <p>Not searched by the tool. Result pages give search links.</p>
+  <ul class="plain">
+    <li><a href="https://www.govinfo.gov/" rel="noopener noreferrer" target="_blank">GovInfo</a> and <a href="https://www.law.cornell.edu/" rel="noopener noreferrer" target="_blank">Cornell Legal Information Institute</a>: statutes and the official Code of Federal Regulations.</li>
+    <li><a href="https://www.cochranelibrary.com/" rel="noopener noreferrer" target="_blank">Cochrane Library</a>: systematic reviews of health care.</li>
+    <li><a href="https://scholar.google.com/" rel="noopener noreferrer" target="_blank">Google Scholar</a> and <a href="https://consensus.app/" rel="noopener noreferrer" target="_blank">Consensus</a>: finding aids. They help locate studies but are not evidence.</li>
+    <li><a href="https://www.factcheck.org/scicheck/" rel="noopener noreferrer" target="_blank">SciCheck</a> and <a href="https://science.feedback.org/" rel="noopener noreferrer" target="_blank">Science Feedback</a>: fact-checking organizations. Useful for leads, not peer-reviewed journals.</li>
+  </ul>
+
+  <h2>Not connected yet</h2>
+  <p>DOAJ, ERIC, NASA ADS, ClinicalTrials.gov, Semantic Scholar, OpenAlex and the GovInfo API (needs a key).</p>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Questions are sent only to the public sources above and, if the person running this copy set one up, to their chosen model service. The server does not store questions or results. Do not enter confidential or personal information.</p>
+</footer>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

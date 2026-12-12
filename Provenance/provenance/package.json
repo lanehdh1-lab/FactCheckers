@@ -1,0 +1,14 @@
+{
+  "name": "provenance",
+  "version": "0.1.0",
+  "description": "Checks claims against primary sources: peer-reviewed literature and US federal rules. Retrieval first, model optional.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check-apis": "node scripts/check-apis.js",
+    "demo": "node scripts/demo.js"
+  }
+}

@@ -1,0 +1,21 @@
+# Render Blueprint: creates the web service from this repository.
+# No packages to install and no Docker: the program uses only what Node.js already includes.
+services:
+  - type: web
+    name: provenance
+    runtime: node
+    plan: free
+    buildCommand: echo "nothing to build"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ACCESS_CODE
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
